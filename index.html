@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus - Login & Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1 class="brand">Smart Campus</h1>
+    <p class="subtitle">Student &amp; Placement Portal</p>
+
+    <div class="toggle-buttons">
+      <button type="button" id="loginTab" class="tab-btn active">Login</button>
+      <button type="button" id="signupTab" class="tab-btn">Signup</button>
+    </div>
+
+    <h2 id="formTitle">Login</h2>
+
+    <form id="authForm" novalidate>
+      <div class="input-group" id="nameGroup" style="display: none;">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          autocomplete="name"
+          placeholder="e.g., Aarav Sharma"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="userId">Email</label>
+        <input
+          type="email"
+          id="userId"
+          autocomplete="email"
+          placeholder="e.g., name@campus.edu"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          autocomplete="current-password"
+          placeholder="Minimum 6 characters"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="role">Select Role</label>
+        <select id="role">
+          <option value="">-- Choose Role --</option>
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Login</button>
+    </form>
+
+    <p id="message" class="message" aria-live="polite"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

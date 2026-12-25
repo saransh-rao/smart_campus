@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - Smart Campus</title>
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div>
+      <h1>Smart Campus</h1>
+      <p>Student Placement Dashboard</p>
+    </div>
+    <div class="nav-right">
+      <span id="welcomeUser">Loading...</span>
+      <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Status & Error Feedback -->
+    <div>
+      <p id="statusMessage" class="message success-text" aria-live="polite"></p>
+      <p id="errorMessage" class="message error-text" aria-live="polite"></p>
+    </div>
+
+    <!-- Student Profile Section -->
+    <section class="card">
+      <h2>My Profile</h2>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileName">Full Name</label>
+          <input
+            type="text"
+            id="profileName"
+            placeholder="e.g., Aarav Sharma"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileEmail">Campus Email</label>
+          <input
+            type="email"
+            id="profileEmail"
+            readonly
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileRollNo">Roll Number</label>
+          <input
+            type="text"
+            id="profileRollNo"
+            placeholder="e.g., 24CS042"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileBranch">Branch</label>
+          <input
+            type="text"
+            id="profileBranch"
+            list="branchOptions"
+            placeholder="e.g., CSE, IT, ECE"
+          />
+          <datalist id="branchOptions">
+            <option value="CSE"></option>
+            <option value="IT"></option>
+            <option value="ECE"></option>
+            <option value="EEE"></option>
+            <option value="ME"></option>
+            <option value="CE"></option>
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="profileCgpa">CGPA (0 - 10)</label>
+          <input
+            type="number"
+            id="profileCgpa"
+            min="0"
+            max="10"
+            step="0.01"
+            placeholder="e.g., 7.8"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileSkills">Skills (comma separated)</label>
+          <input
+            type="text"
+            id="profileSkills"
+            placeholder="e.g., C++, JavaScript, SQL"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileResume">Resume Link (URL)</label>
+          <input
+            type="url"
+            id="profileResume"
+            placeholder="https://drive.google.com/..."
+          />
+        </div>
+
+        <div class="form-group">
+          <button type="submit" id="saveProfileBtn" class="btn">Save Profile</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Available Job Openings -->
+    <section class="card">
+      <h2>Available Job Openings</h2>
+      <div id="jobsList" class="jobs-grid">
+        <p class="message">Loading job openings...</p>
+      </div>
+    </section>
+
+    <!-- My Applications History -->
+    <section class="card">
+      <h2>My Applications</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Package</th>
+              <th>Applied On</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTableBody">
+            <tr>
+              <td colspan="5">Loading applications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

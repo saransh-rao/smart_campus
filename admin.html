@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin / TPO Panel - Smart Campus</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div>
+      <h1>Smart Campus — Admin / TPO</h1>
+      <p>Placement Drives, Applications &amp; Student Management</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <span id="welcomeAdmin">Loading...</span>
+      <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Status & Error Feedback -->
+    <div>
+      <p id="statusMessage" class="message success-text" aria-live="polite"></p>
+      <p id="errorMessage" class="message error-text" aria-live="polite"></p>
+    </div>
+
+    <!-- Overview KPI Cards -->
+    <div class="stats-grid" aria-label="Placement overview">
+      <div class="stat-card">
+        <h3>Total Students</h3>
+        <strong id="statStudents" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <h3>Active Jobs</h3>
+        <strong id="statJobs" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <h3>Total Applications</h3>
+        <strong id="statApps" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <h3>Selected Students</h3>
+        <strong id="statSelected" class="stat-value">0</strong>
+      </div>
+    </div>
+
+    <!-- Post a New Job Form -->
+    <section class="card">
+      <h2>Post New Job Opening</h2>
+      <form id="postJobForm">
+        <div class="form-group">
+          <label for="jobCompany">Company Name</label>
+          <input
+            type="text"
+            id="jobCompany"
+            placeholder="e.g., TechNova Solutions"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="jobRole">Job Role</label>
+          <input
+            type="text"
+            id="jobRole"
+            placeholder="e.g., Software Developer Intern"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="jobPackage">Package / Stipend</label>
+          <input
+            type="text"
+            id="jobPackage"
+            placeholder="e.g., 12 LPA or 25,000/month"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="jobMinCgpa">Minimum CGPA</label>
+          <input
+            type="number"
+            id="jobMinCgpa"
+            min="0"
+            max="10"
+            step="0.1"
+            placeholder="e.g., 7.0"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="jobBranches">Eligible Branches (comma separated)</label>
+          <input
+            type="text"
+            id="jobBranches"
+            placeholder="e.g., CSE, IT, ECE"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <button type="submit" id="postJobBtn" class="btn">Post Job</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Posted Jobs Table -->
+    <section class="card">
+      <h2>Posted Jobs</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Package</th>
+              <th>Min CGPA</th>
+              <th>Branches</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody">
+            <tr>
+              <td colspan="6">Loading jobs...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Applications Management Table -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Manage Applications</h2>
+        <div class="filter-bar">
+          <label for="statusFilter">Filter by Status:</label>
+          <select id="statusFilter">
+            <option value="All">All</option>
+            <option value="Applied">Applied</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Branch / CGPA</th>
+              <th>Resume</th>
+              <th>Job</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTableBody">
+            <tr>
+              <td colspan="5">Loading applications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Registered Students Table -->
+    <section class="card">
+      <h2>Registered Students</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Roll No</th>
+              <th>Branch</th>
+              <th>CGPA</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <tr>
+              <td colspan="6">Loading students...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
