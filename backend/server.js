@@ -19,14 +19,20 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
-// Parse comma-separated allowed frontend origins and strip any trailing slashes
-const allowedOrigins = (
-  process.env.CLIENT_ORIGINS || "https://smart-campus-three.vercel.app"
-
-)
+// Always allow local Live Server and live Vercel frontend, plus anything in CLIENT_ORIGINS
+const envOrigins = (process.env.CLIENT_ORIGINS || "")
   .split(",")
   .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...envOrigins,
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "https://smart-campus-three.vercel.app",
+  ])
+);
 
 // CORS middleware: tells browsers which frontend origins are allowed to read API responses
 app.use(
@@ -34,14 +40,16 @@ app.use(
     origin(origin, callback) {
       // Allow requests with no Origin header (such as Postman, curl, or health checks)
       if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) return callback(null, true);
+      const cleanOrigin = origin.trim().replace(/\/+$/, "");
+      if (allowedOrigins.includes(cleanOrigin)) return callback(null, true);
 
-      const err = new Error("Not allowed by CORS");
+      const err = new Error(`Not allowed by CORS: ${origin}`);
       err.status = 403;
       return callback(err);
     },
-    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   })
 );
 
@@ -94,6 +102,7 @@ async function startServer() {
 
     app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server running on port ${PORT}`);
+      console.log("Allowed CORS origins:", allowedOrigins);
     });
   } catch (err) {
     console.error("Failed to start server:", err.message);
