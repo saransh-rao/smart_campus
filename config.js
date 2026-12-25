@@ -5,7 +5,7 @@ const isLocalHost =
 // Automatically uses localhost on Mac Live Server and your Render URL once deployed
 const API_BASE = isLocalHost
   ? "http://localhost:5001/api"
-  : "https://<your-render-service>.onrender.com/api";
+  : "https://smart-campus-p0ch.onrender.com/api";
 
 // localStorage stores ONLY the JWT token — never student profiles, jobs, or applications
 function getToken() {
